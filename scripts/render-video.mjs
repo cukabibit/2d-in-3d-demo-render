@@ -3,14 +3,14 @@ import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 
-const remTmp = process.env.REMOTION_TMP || "D:/remotion-tmp";
+const remTmp = process.env.REMOTION_TMP || "/tmp/remotion-tmp";
 fs.mkdirSync(remTmp, { recursive: true });
 process.env.TEMP = process.env.TMP = process.env.REMOTION_TMP = remTmp;
 
 const outputLocation = path.resolve(process.argv[2] || "out/demo/Demo_Video_Final.mp4");
 fs.mkdirSync(path.dirname(outputLocation), { recursive: true });
 
-const browserExecutable = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const browserExecutable = process.env.CHROME || process.env.CHROME_PATH || "/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome";
 const chromiumOptions = { gl: "angle" };
 
 console.log("Bundling DemoShort with Remotion...");

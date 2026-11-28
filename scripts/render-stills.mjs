@@ -3,14 +3,14 @@ import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 
-const remTmp = process.env.REMOTION_TMP || "D:/remotion-tmp";
+const remTmp = process.env.REMOTION_TMP || "/tmp/remotion-tmp";
 fs.mkdirSync(remTmp, { recursive: true });
 process.env.TEMP = process.env.TMP = process.env.REMOTION_TMP = remTmp;
 
 const outDir = path.resolve("out/demo/stills");
 fs.mkdirSync(outDir, { recursive: true });
 
-const browserExecutable = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const browserExecutable = process.env.CHROME || process.env.CHROME_PATH || "/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome";
 const chromiumOptions = { gl: "angle" };
 
 // 5 Key Hero Stills
@@ -34,6 +34,7 @@ const composition = await selectComposition({
   id: "DemoShort",
   browserExecutable,
   chromiumOptions,
+  timeoutInMilliseconds: 180000,
 });
 
 for (const s of stills) {
@@ -48,6 +49,7 @@ for (const s of stills) {
     jpegQuality: 95,
     browserExecutable,
     chromiumOptions,
+    timeoutInMilliseconds: 180000,
   });
 }
 

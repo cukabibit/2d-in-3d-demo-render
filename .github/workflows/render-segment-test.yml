@@ -1,0 +1,72 @@
+# Test render SATU segmen DemoShort (2D-in-3D) di GitHub Actions gratis.
+# Repo publik = menit Actions tak terbatas. Jalankan via Actions > Run workflow,
+# pilih nomor segmen (1-10). Hasil segmen diunduh sebagai artifact.
+# Kalau segmen 1 berhasil, workflow ini dipakai untuk 10 segmen paralel (matrix).
+
+name: Render segment test
+
+on:
+  workflow_dispatch:
+    inputs:
+      segment:
+        description: "Nomor segmen (1-10)"
+        required: true
+        default: "1"
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Resolve segment frames
+        id: frames
+        run: |
+          case "${{ inputs.segment }}" in
+            1)  START=0;    END=211 ;;
+            2)  START=212;  END=423 ;;
+            3)  START=424;  END=635 ;;
+            4)  START=636;  END=847 ;;
+            5)  START=848;  END=1059 ;;
+            6)  START=1060; END=1271 ;;
+            7)  START=1272; END=1483 ;;
+            8)  START=1484; END=1695 ;;
+            9)  START=1696; END=1907 ;;
+            10) START=1908; END=2120 ;;
+          esac
+          NN=$(printf "%02d" "${{ inputs.segment }}")
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "nn=$NN" >> "$GITHUB_OUTPUT"
+
+      - name: Render segment ${{ inputs.segment }}
+        run: node scripts/render-segment.mjs ${{ steps.frames.outputs.start }} ${{ steps.frames.outputs.end }} out/demo/segments/seg_${{ steps.frames.outputs.nn }}.mp4
+
+      - name: Verify segment
+        run: |
+          FILE="out/demo/segments/seg_${{ steps.frames.outputs.nn }}.mp4"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 "$FILE"
+          test -s "$FILE"
+
+      - name: Upload segment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ steps.frames.outputs.nn }}
+          path: out/demo/segments/seg_${{ steps.frames.outputs.nn }}.mp4
+          if-no-files-found: error
+          retention-days: 7

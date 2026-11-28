@@ -4,14 +4,14 @@ import { execSync } from "node:child_process";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 
-const remTmp = process.env.REMOTION_TMP || "D:/remotion-tmp";
+const remTmp = process.env.REMOTION_TMP || "/tmp/remotion-tmp";
 fs.mkdirSync(remTmp, { recursive: true });
 process.env.TEMP = process.env.TMP = process.env.REMOTION_TMP = remTmp;
 
 const outDir = path.resolve("out/demo");
 fs.mkdirSync(outDir, { recursive: true });
 
-const browserExecutable = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const browserExecutable = process.env.CHROME || process.env.CHROME_PATH || "/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome";
 const chromiumOptions = { gl: "angle" };
 
 console.log("Bundling Demo caption compositions with Remotion...");
