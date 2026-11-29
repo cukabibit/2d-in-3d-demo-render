@@ -14,6 +14,13 @@ import {
 } from "./videos/gunung/Bridge";
 import { GunungCaptionOverlay } from "./videos/gunung/GunungCaptionOverlay";
 import { GunungCaptions } from "./videos/gunung/CaptionsOnly";
+import {
+  IpoShort,
+  IpoShortWithCaptions,
+  IpoFrames,
+} from "./videos/ipo/Bridge";
+import { IpoCaptionOverlay } from "./videos/ipo/IpoCaptionOverlay";
+import { IpoCaptions } from "./videos/ipo/CaptionsOnly";
 
 export const Root: React.FC = () => {
   return (
@@ -97,6 +104,48 @@ export const Root: React.FC = () => {
           id="GunungCaptions"
           component={GunungCaptions}
           durationInFrames={GunungFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Ipo">
+        <Composition
+          id="IpoShort"
+          component={IpoShort}
+          durationInFrames={IpoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="IpoShortWithCaptions"
+          component={IpoShortWithCaptions}
+          durationInFrames={IpoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="IpoCaptionOverlay"
+          component={IpoCaptionOverlay}
+          durationInFrames={IpoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="IpoCaptionGreenScreen"
+          component={() => <IpoCaptionOverlay bg="#00FF00" />}
+          durationInFrames={IpoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="IpoCaptions"
+          component={IpoCaptions}
+          durationInFrames={IpoFrames}
           fps={30}
           width={1080}
           height={1920}

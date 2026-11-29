@@ -11,6 +11,7 @@
     "render:video": "node scripts/render-video.mjs",
     "render:captions": "node scripts/render-captions.mjs",
     "render:gunung-captions": "node scripts/render-gunung-captions.mjs",
+    "render:ipo-captions": "node scripts/render-ipo-captions.mjs",
     "build": "remotion bundle src/index.ts"
   },
   "keywords": [

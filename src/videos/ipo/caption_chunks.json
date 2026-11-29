@@ -1,0 +1,482 @@
+[
+ {
+  "text": "It's Thursday",
+  "start": 0.0,
+  "end": 0.64
+ },
+ {
+  "text": "morning on",
+  "start": 0.64,
+  "end": 1.04
+ },
+ {
+  "text": "the NASDAQ,",
+  "start": 1.04,
+  "end": 2.08
+ },
+ {
+  "text": "a bell",
+  "start": 2.08,
+  "end": 2.64
+ },
+ {
+  "text": "rings and",
+  "start": 2.64,
+  "end": 3.2
+ },
+ {
+  "text": "a six",
+  "start": 3.2,
+  "end": 3.6
+ },
+ {
+  "text": "year old",
+  "start": 3.6,
+  "end": 4.0
+ },
+ {
+  "text": "company is",
+  "start": 4.0,
+  "end": 4.72
+ },
+ {
+  "text": "suddenly worth",
+  "start": 4.72,
+  "end": 5.52
+ },
+ {
+  "text": "two trillion",
+  "start": 5.52,
+  "end": 6.44
+ },
+ {
+  "text": "dollars.",
+  "start": 6.44,
+  "end": 7.04
+ },
+ {
+  "text": "But here's",
+  "start": 7.04,
+  "end": 7.44
+ },
+ {
+  "text": "the strange",
+  "start": 7.44,
+  "end": 8.0
+ },
+ {
+  "text": "part.",
+  "start": 8.0,
+  "end": 8.56
+ },
+ {
+  "text": "It still",
+  "start": 8.56,
+  "end": 8.96
+ },
+ {
+  "text": "loses money.",
+  "start": 8.96,
+  "end": 9.92
+ },
+ {
+  "text": "In nine",
+  "start": 9.92,
+  "end": 10.32
+ },
+ {
+  "text": "months it",
+  "start": 10.32,
+  "end": 10.8
+ },
+ {
+  "text": "took in",
+  "start": 10.8,
+  "end": 11.44
+ },
+ {
+  "text": "thirty-three billion",
+  "start": 11.44,
+  "end": 12.44
+ },
+ {
+  "text": "dollars.",
+  "start": 12.44,
+  "end": 13.04
+ },
+ {
+  "text": "About five",
+  "start": 13.04,
+  "end": 13.68
+ },
+ {
+  "text": "million dollars",
+  "start": 13.68,
+  "end": 14.48
+ },
+ {
+  "text": "an hour",
+  "start": 14.48,
+  "end": 15.28
+ },
+ {
+  "text": "holidays included.",
+  "start": 15.28,
+  "end": 16.48
+ },
+ {
+  "text": "How much",
+  "start": 16.48,
+  "end": 16.88
+ },
+ {
+  "text": "did they",
+  "start": 16.88,
+  "end": 17.2
+ },
+ {
+  "text": "raise?",
+  "start": 17.2,
+  "end": 17.88
+ },
+ {
+  "text": "Eighty-one billion",
+  "start": 17.88,
+  "end": 19.12
+ },
+ {
+  "text": "dollars.",
+  "start": 19.12,
+  "end": 19.68
+ },
+ {
+  "text": "Is that",
+  "start": 19.68,
+  "end": 20.0
+ },
+ {
+  "text": "a lot?",
+  "start": 20.0,
+  "end": 20.8
+ },
+ {
+  "text": "It's a",
+  "start": 20.8,
+  "end": 21.2
+ },
+ {
+  "text": "record.",
+  "start": 21.2,
+  "end": 21.84
+ },
+ {
+  "text": "The old",
+  "start": 21.84,
+  "end": 22.24
+ },
+ {
+  "text": "record belonged",
+  "start": 22.24,
+  "end": 23.04
+ },
+ {
+  "text": "to SpaceX.",
+  "start": 23.04,
+  "end": 24.16
+ },
+ {
+  "text": "That was",
+  "start": 24.16,
+  "end": 24.48
+ },
+ {
+  "text": "June.",
+  "start": 24.48,
+  "end": 25.04
+ },
+ {
+  "text": "But that's",
+  "start": 25.04,
+  "end": 25.44
+ },
+ {
+  "text": "the company's",
+  "start": 25.44,
+  "end": 26.16
+ },
+ {
+  "text": "party.",
+  "start": 26.16,
+  "end": 26.8
+ },
+ {
+  "text": "Here's the",
+  "start": 26.8,
+  "end": 27.12
+ },
+ {
+  "text": "buyer's problem.",
+  "start": 27.12,
+  "end": 28.24
+ },
+ {
+  "text": "Why would",
+  "start": 28.24,
+  "end": 28.64
+ },
+ {
+  "text": "anyone pay",
+  "start": 28.64,
+  "end": 29.32
+ },
+ {
+  "text": "two trillion",
+  "start": 29.32,
+  "end": 30.12
+ },
+ {
+  "text": "dollars for",
+  "start": 30.12,
+  "end": 30.88
+ },
+ {
+  "text": "a company",
+  "start": 30.88,
+  "end": 31.44
+ },
+ {
+  "text": "that loses",
+  "start": 31.44,
+  "end": 32.08
+ },
+ {
+  "text": "money?",
+  "start": 32.08,
+  "end": 32.64
+ },
+ {
+  "text": "The biggest",
+  "start": 32.64,
+  "end": 33.12
+ },
+ {
+  "text": "IPO in",
+  "start": 33.12,
+  "end": 33.92
+ },
+ {
+  "text": "history opened",
+  "start": 33.92,
+  "end": 34.96
+ },
+ {
+  "text": "at two",
+  "start": 34.96,
+  "end": 35.36
+ },
+ {
+  "text": "trillion dollars.",
+  "start": 35.36,
+  "end": 36.56
+ },
+ {
+  "text": "Picture a",
+  "start": 36.56,
+  "end": 37.12
+ },
+ {
+  "text": "lemonade stand",
+  "start": 37.12,
+  "end": 38.16
+ },
+ {
+  "text": "with a",
+  "start": 38.16,
+  "end": 38.48
+ },
+ {
+  "text": "line around",
+  "start": 38.48,
+  "end": 39.04
+ },
+ {
+  "text": "the block.",
+  "start": 39.04,
+  "end": 39.68
+ },
+ {
+  "text": "It sells",
+  "start": 39.68,
+  "end": 40.24
+ },
+ {
+  "text": "every cup.",
+  "start": 40.24,
+  "end": 41.04
+ },
+ {
+  "text": "It still",
+  "start": 41.04,
+  "end": 41.44
+ },
+ {
+  "text": "spends more",
+  "start": 41.44,
+  "end": 42.0
+ },
+ {
+  "text": "than it",
+  "start": 42.0,
+  "end": 42.24
+ },
+ {
+  "text": "earns.",
+  "start": 42.24,
+  "end": 42.88
+ },
+ {
+  "text": "Nobody in",
+  "start": 42.88,
+  "end": 43.52
+ },
+ {
+  "text": "line wants",
+  "start": 43.52,
+  "end": 44.24
+ },
+ {
+  "text": "today's lemonade.",
+  "start": 44.24,
+  "end": 45.36
+ },
+ {
+  "text": "They're buying",
+  "start": 45.36,
+  "end": 46.0
+ },
+ {
+  "text": "next summer's.",
+  "start": 46.0,
+  "end": 46.88
+ },
+ {
+  "text": "Insiders could",
+  "start": 46.88,
+  "end": 47.76
+ },
+ {
+  "text": "sell up",
+  "start": 47.76,
+  "end": 48.16
+ },
+ {
+  "text": "to three",
+  "start": 48.16,
+  "end": 48.76
+ },
+ {
+  "text": "hundred fifteen",
+  "start": 48.76,
+  "end": 49.36
+ },
+ {
+  "text": "million shares",
+  "start": 49.36,
+  "end": 50.24
+ },
+ {
+  "text": "that same",
+  "start": 50.24,
+  "end": 50.72
+ },
+ {
+  "text": "day.",
+  "start": 50.72,
+  "end": 51.12
+ },
+ {
+  "text": "Priced at",
+  "start": 51.12,
+  "end": 52.0
+ },
+ {
+  "text": "eighty-three dollars.",
+  "start": 52.0,
+  "end": 52.96
+ },
+ {
+  "text": "Opened at",
+  "start": 52.96,
+  "end": 53.62
+ },
+ {
+  "text": "one hundred",
+  "start": 53.62,
+  "end": 54.3
+ },
+ {
+  "text": "eleven dollars",
+  "start": 54.3,
+  "end": 54.98
+ },
+ {
+  "text": "and fifty",
+  "start": 54.98,
+  "end": 55.66
+ },
+ {
+  "text": "cents.",
+  "start": 55.66,
+  "end": 56.0
+ },
+ {
+  "text": "Closed at",
+  "start": 56.0,
+  "end": 56.827
+ },
+ {
+  "text": "ninety-seven dollars.",
+  "start": 56.827,
+  "end": 57.84
+ },
+ {
+  "text": "Is two",
+  "start": 57.84,
+  "end": 58.32
+ },
+ {
+  "text": "trillion dollars",
+  "start": 58.32,
+  "end": 59.04
+ },
+ {
+  "text": "a price",
+  "start": 59.04,
+  "end": 59.6
+ },
+ {
+  "text": "or a",
+  "start": 59.6,
+  "end": 59.92
+ },
+ {
+  "text": "prayer?",
+  "start": 59.92,
+  "end": 60.56
+ },
+ {
+  "text": "The bell",
+  "start": 60.56,
+  "end": 60.96
+ },
+ {
+  "text": "rings again",
+  "start": 60.96,
+  "end": 61.68
+ },
+ {
+  "text": "tomorrow.",
+  "start": 61.68,
+  "end": 62.336
+ }
+]
