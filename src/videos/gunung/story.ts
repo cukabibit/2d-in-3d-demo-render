@@ -1,13 +1,12 @@
 // Timeline of "Mendaki Gunung" (Everest): 10 shots & 20 camera beats locked to
-// gunung-naskah-draft.md (10 kalimat, 195 kata; batas PROVISIONAL dari hitungan kata
-// @0.405 dtk/kata — TOTAL 2370 frame @ 30 fps = 79.0 dtk; koreksi persis dari timing
-// kalimat narasi final saat suara dipilih).
+// gunung-naskah-draft.md (10 kalimat, 195 kata; batas DIKOREKSI dari timing narasi
+// final Qwen3 + atempo 0.85 — TOTAL 2053 frame @ 30 fps = 68.4 dtk).
 // Camera grammar dari demo (motion.md & Gold Benchmark): slow push-in, smootherstep glide,
 // hard cut pada macro insert & reframe dramatis, impact kick 7 frame, white flash setelah hook.
 import { LightName } from "./lights";
 
 export const FPS = 30;
-export const TOTAL = 2370;
+export const TOTAL = 2053;
 export type V3 = [number, number, number];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -28,20 +27,20 @@ export type ShotDef = {
 
 // 10 Shots — satu shot per kalimat naskah (batas provisional, lihat header)
 export const SHOTS: ShotDef[] = [
-  { id: 1,  a: 0,    b: 170,  light: "day",    sunAz: 55, sunEl: 44 }, // 0.0-5.7s: hook — air mendidih cepat, mi keras seperti batu (14 kata)
-  { id: 2,  a: 170,  b: 413,  light: "day",    sunAz: 56, sunEl: 44 }, // 5.7-13.8s: Raka sampai di 8.800 m, -20°C, lapar (20 kata) -> FLASH_AT 413
-  { id: 3,  a: 413,  b: 595,  light: "day",    sunAz: 54, sunEl: 43 }, // 13.8-19.8s: kompor menyala, air berbuih cepat, Raka tersenyum (15 kata)
-  { id: 4,  a: 595,  b: 826,  light: "day",    sunAz: 55, sunEl: 44 }, // 19.8-27.5s: tunggu 3 menit, mi masih keras seperti mengunyah karet gelang (19 kata)
-  { id: 5,  a: 826,  b: 996,  light: "day",    sunAz: 56, sunEl: 44 }, // 27.5-33.2s: coba lagi, api lebih besar, hasilnya sama (14 kata)
-  { id: 6,  a: 996,  b: 1105, light: "day",    sunAz: 55, sunEl: 43 }, // 33.2-36.8s: bukan kompornya, bukan mi palsu (9 kata)
-  { id: 7,  a: 1105, b: 1542, light: "day",    sunAz: 57, sunEl: 45 }, // 36.8-51.4s: udara tipis, tekanan 1/3, air menyerah di 71° bukan 100° (36 kata)
-  { id: 8,  a: 1542, b: 1761, light: "day",    sunAz: 55, sunEl: 44 }, // 51.4-58.7s: analogi — memasak mi dengan air mandi hangat (18 kata)
-  { id: 9,  a: 1761, b: 2077, light: "day",    sunAz: 56, sunEl: 44 }, // 58.7-69.2s: panci presto, atau makan mi setengah matang sambil tertawa (26 kata)
-  { id: 10, a: 2077, b: TOTAL, light: "golden", sunAz: 52, sunEl: 30 }, // 69.2-79.0s: malam itu Raka makan — mi keras, kuah hangat, pelajaran: kesabaran (24 kata)
+  { id: 1,  a: 0,    b: 166,  light: "day",    sunAz: 55, sunEl: 44 }, // 0.0-5.5s: hook — air mendidih cepat, mi keras seperti batu (14 kata)
+  { id: 2,  a: 166,    b: 380,  light: "day",    sunAz: 56, sunEl: 44 }, // 5.6-12.7s: Raka sampai di 8.800 m, -20°C, lapar -> FLASH_AT (20 kata)
+  { id: 3,  a: 380,    b: 545,  light: "day",    sunAz: 54, sunEl: 43 }, // 12.7-18.2s: kompor menyala, air berbuih cepat, Raka tersenyum (15 kata)
+  { id: 4,  a: 545,    b: 752,  light: "day",    sunAz: 55, sunEl: 44 }, // 18.2-25.1s: tunggu 3 menit, mi masih keras seperti mengunyah karet gelang (19 kata)
+  { id: 5,  a: 752,    b: 909,  light: "day",    sunAz: 56, sunEl: 44 }, // 25.1-30.3s: coba lagi, api lebih besar, hasilnya sama (14 kata)
+  { id: 6,  a: 909,    b: 1000,  light: "day",    sunAz: 55, sunEl: 43 }, // 30.3-33.3s: bukan kompornya, bukan mi palsu (9 kata)
+  { id: 7,  a: 1000,    b: 1327,  light: "day",    sunAz: 57, sunEl: 45 }, // 33.3-44.2s: udara tipis, tekanan 1/3, air menyerah di 71° bukan 100° (36 kata)
+  { id: 8,  a: 1327,    b: 1554,  light: "day",    sunAz: 55, sunEl: 44 }, // 44.2-51.8s: analogi — memasak mi dengan air mandi hangat (18 kata)
+  { id: 9,  a: 1554,    b: 1811,  light: "day",    sunAz: 56, sunEl: 44 }, // 51.8-60.4s: panci presto, atau makan mi setengah matang sambil tertawa (26 kata)
+  { id: 10,  a: 1811,    b: TOTAL,  light: "golden",    sunAz: 52, sunEl: 30 }, // 60.4-68.4s: malam itu Raka makan — mi keras, kuah hangat, pelajaran: kesabaran (24 kata)
 ];
 
 export const XFADE: Record<number, number> = { 3: 6, 7: 6, 10: 8 };
-export const FLASH_AT = 413;
+export const FLASH_AT = 380;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -175,58 +174,58 @@ const S10b = (f: number) => dolly([-0.3, 1.55, 3.4], [0.05, 1.3, -0.7], pushK(f,
 const CAMS: Record<number, Key[]> = {
   1: [
     { f: 0, s: S1a },
-    { f: 90, dur: 18, s: S1b },
+    { f: 88, dur: 18, s: S1b },
   ],
   2: [
-    { f: 170, cut: true, s: S2a },
-    { f: 300, dur: 20, s: S2b },
+    { f: 166, cut: true, s: S2a },
+    { f: 280, dur: 20, s: S2b },
   ],
   3: [
-    { f: 413, cut: true, s: S3a }, // Hard cut Macro kompor
-    { f: 500, dur: 20, s: S3b },
+    { f: 380, cut: true, s: S3a }, // Hard cut Macro kompor
+    { f: 459, dur: 20, s: S3b },
   ],
   4: [
-    { f: 595, cut: true, s: S4a }, // Hard cut Macro mangkuk
-    { f: 710, dur: 20, s: S4b },
+    { f: 545, cut: true, s: S4a }, // Hard cut Macro mangkuk
+    { f: 648, dur: 20, s: S4b },
   ],
   5: [
-    { f: 826, cut: true, s: S5a }, // Hard cut close-up api
-    { f: 910, dur: 20, s: S5b },
+    { f: 752, cut: true, s: S5a }, // Hard cut close-up api
+    { f: 830, dur: 20, s: S5b },
   ],
   6: [
-    { f: 996, cut: true, s: S6a },
+    { f: 909, cut: true, s: S6a },
   ],
   7: [
-    { f: 1105, cut: true, s: S7a }, // Kembali ke lereng
-    { f: 1300, cut: true, s: S7b }, // Hard cut Macro papan 71°C
-    { f: 1440, dur: 20, s: S7c },
+    { f: 1000, cut: true, s: S7a }, // Kembali ke lereng
+    { f: 1146, cut: true, s: S7b }, // Hard cut Macro papan 71°C
+    { f: 1251, dur: 20, s: S7c },
   ],
   8: [
-    { f: 1542, cut: true, s: S8a }, // Hard cut insert bak mandi
-    { f: 1660, dur: 20, s: S8b },
+    { f: 1327, cut: true, s: S8a }, // Hard cut insert bak mandi
+    { f: 1449, dur: 20, s: S8b },
   ],
   9: [
-    { f: 1761, cut: true, s: S9a }, // Hard cut Macro presto
-    { f: 1930, dur: 20, s: S9b },
+    { f: 1554, cut: true, s: S9a }, // Hard cut Macro presto
+    { f: 1691, dur: 20, s: S9b },
   ],
   10: [
-    { f: 2077, cut: true, s: S10a }, // Golden wide senja
-    { f: 2220, dur: 26, s: S10b },   // Slow push-in penutup
+    { f: 1811, cut: true, s: S10a }, // Golden wide senja
+    { f: 1929, dur: 26, s: S10b },   // Slow push-in penutup
   ],
 };
 
 // Impact kicks pada kata penekanan & potongan sudut keras (detik, dari batas provisional)
 const KICKS: [number, number][] = [
-  [5.67, 1.1],   // "batu." (f=170)
-  [13.77, 1.0],  // "lapar." (f=413)
-  [19.83, 1.1],  // "makan." tersenyum (f=595)
-  [27.53, 1.25], // "karet gelang." (f=826)
-  [33.2, 1.0],   // "sama saja." (f=996)
-  [36.83, 1.15], // "palsu." (f=1105)
-  [44.5, 1.3],   // "tujuh puluh satu derajat" (f~1336)
-  [54.6, 1.0],   // "air mandi hangat" (f~1639)
-  [61.1, 1.2],   // "panci presto" (f~1834)
-  [78.7, 1.25],  // "kesabaran." (f~2360)
+  [4.32, 1.1],   // kal1 'batu.',
+  [11.99, 1.0],   // kal2 'lapar.',
+  [17.88, 1.1],   // kal3 'makan.',
+  [23.85, 1.25],   // kal4 'gelang.',
+  [29.31, 1.0],   // kal5 'lapar.',
+  [32.63, 1.15],   // kal6 'palsu.',
+  [43.17, 1.3],   // kal7 'derajat,',
+  [46.49, 1.0],   // kal8 'hangat.',
+  [53.71, 1.2],   // kal9 'presto,',
+  [67.59, 1.25],   // kal10 'kesabaran.',
 ];
 
 export const kickAt = (t: number) => {
@@ -255,14 +254,14 @@ export const dofAt = (f: number): { cInf: number; focus?: (frame: number) => V3 
   const s = shotAt(f);
   // Shallow DOF (cInf 10.8) pada macro insert & close-up; crisp (cInf 4.5) pada wide/hero
   if (
-    (s.id === 3 && f < 500) ||
-    (s.id === 4 && f < 710) ||
-    (s.id === 5 && f < 910) ||
+    (s.id === 3 && f < 459) ||
+    (s.id === 4 && f < 648) ||
+    (s.id === 5 && f < 830) ||
     s.id === 6 ||
-    (s.id === 7 && f >= 1300 && f < 1440) ||
-    (s.id === 8 && f < 1660) ||
-    (s.id === 9 && f < 1930) ||
-    (s.id === 10 && f >= 2220)
+    (s.id === 7 && f >= 1146 && f < 1251) ||
+    (s.id === 8 && f < 1449) ||
+    (s.id === 9 && f < 1691) ||
+    (s.id === 10 && f >= 1929)
   ) {
     return { cInf: 10.8 };
   }

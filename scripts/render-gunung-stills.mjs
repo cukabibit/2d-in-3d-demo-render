@@ -13,16 +13,17 @@ fs.mkdirSync(outDir, { recursive: true });
 const browserExecutable = process.env.CHROME || process.env.CHROME_PATH || "/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome";
 const chromiumOptions = { gl: "angle" };
 
-// 5 Key Hero Stills — Gunung (frame provisional, tengah shot)
+// 5 Key Hero Stills — Gunung (frame DIKOREKSI dari timeline final narasi,
+// TOTAL 2053; posisi relatif dalam shot dipertahankan dari stills lama)
 // + 2 still verifikasi framing yang diperbaiki (S8a bak mandi, S9b presto medium)
 const stills = [
-  { frame: 85, name: "hero_f085_lereng" },
-  { frame: 520, name: "hero_f520_kompor" },
-  { frame: 1360, name: "hero_f1360_papan71" },
-  { frame: 1600, name: "check_f1600_bakmandi" },
-  { frame: 1950, name: "hero_f1950_presto" },
-  { frame: 2000, name: "check_f2000_presto_medium" },
-  { frame: 2250, name: "hero_f2250_senja" },
+  { frame: 83, name: "hero_f083_lereng" },
+  { frame: 479, name: "hero_f479_kompor" },
+  { frame: 1206, name: "hero_f1206_papan71" },
+  { frame: 1385, name: "check_f1385_bakmandi" },
+  { frame: 1711, name: "hero_f1711_presto" },
+  { frame: 1761, name: "check_f1761_presto_medium" },
+  { frame: 1959, name: "hero_f1959_senja" },
 ];
 
 console.log("Bundling GunungShort with Remotion...");

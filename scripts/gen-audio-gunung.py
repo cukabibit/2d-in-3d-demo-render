@@ -2,7 +2,7 @@
 """
 Procedural SFX + Voiceover Master Mix Generator for:
 "Mendaki Gunung" (Everest) — TOTAL frames dibaca dari src/videos/gunung/story.ts
-(2370 frame @ 30 fps = 79.0 dtk, provisional; ikut koreksi narasi final).
+(2053 frame @ 30 fps = 68.4 dtk, dikoreksi dari narasi final).
 
 Mengikuti pola scripts/gen-audio.py (demo saham-vs-kripto) + modul di
 skill/templates/audio/ (`dsp.py`, `sfx_gen.py`, `instruments.py`):
@@ -158,59 +158,59 @@ def generate_sfx():
 
     # --- Angin gunung: bed sepanjang video (lebih kencang di shot lereng 1/2/7)
     put(0.00, G.breeze(DUR, RNG, level=0.55, gust=0.18, bright=900), -16.0)
-    put(fr(0), G.breeze(fr(170), RNG, level=1.0, gust=0.22, bright=900), -13.0)     # S1 lereng
-    put(fr(170), G.breeze(fr(413) - fr(170), RNG, level=1.0, gust=0.22, bright=900), -13.0)  # S2 lereng
-    put(fr(1105), G.breeze(fr(1542) - fr(1105), RNG, level=0.9, gust=0.20, bright=900), -14.0)  # S7 lereng
+    put(fr(0), G.breeze(fr(166), RNG, level=1.0, gust=0.22, bright=900), -13.0)     # S1 lereng
+    put(fr(166), G.breeze(fr(380) - fr(166), RNG, level=1.0, gust=0.22, bright=900), -13.0)  # S2 lereng
+    put(fr(1000), G.breeze(fr(1327) - fr(1000), RNG, level=0.9, gust=0.20, bright=900), -14.0)  # S7 lereng
 
     # --- Shot 1: hook (whoosh pembuka + kick "batu.")
     put(0.00, sfx_whoosh(0.32, 550, pan_pos=-0.4), -6.0)
-    put(5.67, sfx_kick(0.34, 110, 42), -3.0)  # "batu."
+    put(4.32, sfx_kick(0.34, 110, 42), -3.0)  # "batu."
 
     # --- Shot 2: langkah di salju (Raka berjalan f 175..300) + kick "lapar."
-    for i, f in enumerate(range(175, 301, 18)):
+    for i, f in enumerate(range(170, 281, 18)):
         put(fr(f), G.boot(RNG, hard=1.0), -8.0 if i % 2 == 0 else -9.0)
-    put(fr(413) - 0.45, sfx_flash(0.95), -2.5)  # FLASH_AT = 413
-    put(13.77, sfx_kick(0.34, 110, 42), -3.0)  # "lapar."
+    put(fr(380) - 0.45, sfx_flash(0.95), -2.5)  # FLASH_AT = 380
+    put(11.99, sfx_kick(0.34, 110, 42), -3.0)  # "lapar."
 
     # --- Shot 3: kompor menyala (f 413) + air mendidih (bubbles f 450..595)
-    put(fr(413), sfx_whoosh(0.30, 400, pan_pos=0.3), -5.0)   # ignisi kompor
-    put(fr(413), sfx_kick(0.20, 200, 90), -8.0)              # klik pemantik
-    put(fr(450), G.bubbles(fr(595) - fr(450), RNG, rate=14.0), -9.0)
-    put(19.83, sfx_kick(0.34, 115, 40), -3.0)  # "makan." tersenyum
+    put(fr(380), sfx_whoosh(0.30, 400, pan_pos=0.3), -5.0)   # ignisi kompor
+    put(fr(380), sfx_kick(0.20, 200, 90), -8.0)              # klik pemantik
+    put(fr(414), G.bubbles(fr(545) - fr(414), RNG, rate=14.0), -9.0)
+    put(17.88, sfx_kick(0.34, 115, 40), -3.0)  # "makan." tersenyum
 
     # --- Shot 4: mi keras + kick "karet gelang."
-    put(fr(595), sfx_whoosh(0.32, 650, pan_pos=-0.2), -6.0)
-    put(27.53, sfx_kick(0.36, 115, 38), -2.5)  # "karet gelang."
+    put(fr(545), sfx_whoosh(0.32, 650, pan_pos=-0.2), -6.0)
+    put(23.85, sfx_kick(0.36, 115, 38), -2.5)  # "karet gelang."
 
     # --- Shot 5: api lebih besar (f 850) + kick "sama saja."
-    put(fr(826), sfx_whoosh(0.32, 700, pan_pos=0.2), -6.0)
-    put(fr(850), G.bubbles(2.0, RNG, rate=18.0), -8.0)  # didih lebih kencang
-    put(33.2, sfx_kick(0.34, 110, 42), -3.0)  # "sama saja."
+    put(fr(752), sfx_whoosh(0.32, 700, pan_pos=0.2), -6.0)
+    put(fr(774), G.bubbles(2.0, RNG, rate=18.0), -8.0)  # didih lebih kencang
+    put(29.31, sfx_kick(0.34, 110, 42), -3.0)  # "sama saja."
 
     # --- Shot 6: CU tegas + kick "palsu."
-    put(fr(996), sfx_whoosh(0.30, 750, pan_pos=0.0), -6.0)
-    put(36.83, sfx_kick(0.35, 120, 38), -2.5)  # "palsu."
+    put(fr(909), sfx_whoosh(0.30, 750, pan_pos=0.0), -6.0)
+    put(32.63, sfx_kick(0.35, 120, 38), -2.5)  # "palsu."
 
     # --- Shot 7: langkah ke papan (f 1110..1200) + kick "tujuh puluh satu derajat"
-    for i, f in enumerate(range(1110, 1201, 18)):
+    for i, f in enumerate(range(1004, 1072, 18)):
         put(fr(f), G.boot(RNG, hard=1.0), -8.0 if i % 2 == 0 else -9.0)
-    put(fr(1105), sfx_whoosh(0.34, 600, pan_pos=-0.3), -6.5)
-    put(44.5, sfx_kick(0.38, 120, 36), -2.5)  # "tujuh puluh satu derajat"
+    put(fr(1000), sfx_whoosh(0.34, 600, pan_pos=-0.3), -6.5)
+    put(43.17, sfx_kick(0.38, 120, 36), -2.5)  # "tujuh puluh satu derajat"
 
     # --- Shot 8: analogi air mandi + kick "air mandi hangat"
-    put(fr(1542), sfx_whoosh(0.32, 650, pan_pos=0.2), -6.0)
-    put(fr(1560), G.bubbles(1.5, RNG, rate=6.0), -12.0)  # gelembung bak mandi
-    put(54.6, sfx_kick(0.34, 110, 42), -3.0)  # "air mandi hangat"
+    put(fr(1327), sfx_whoosh(0.32, 650, pan_pos=0.2), -6.0)
+    put(fr(1346), G.bubbles(1.5, RNG, rate=6.0), -12.0)  # gelembung bak mandi
+    put(46.49, sfx_kick(0.34, 110, 42), -3.0)  # "air mandi hangat"
 
     # --- Shot 9: presto — desis katup (f 1800..1830) + kick "panci presto"
-    put(fr(1761), sfx_whoosh(0.32, 700, pan_pos=-0.2), -6.0)
-    put(fr(1800), sfx_whistle(1.0, 1900, 2900), -10.0)
-    put(61.1, sfx_kick(0.36, 120, 38), -2.5)  # "panci presto"
+    put(fr(1554), sfx_whoosh(0.32, 700, pan_pos=-0.2), -6.0)
+    put(fr(1586), sfx_whistle(1.0, 1900, 2900), -10.0)
+    put(53.71, sfx_kick(0.36, 120, 38), -2.5)  # "panci presto"
 
     # --- Shot 10: senja — bendera berkibar + kick penutup "kesabaran."
-    put(fr(2077), sfx_whoosh(0.34, 550, pan_pos=0.0), -7.0)
-    put(fr(2080), G.flag_flutter(fr(2370) - fr(2080), RNG), -14.0)
-    put(78.7, sfx_kick(0.40, 115, 36), -2.5)  # "kesabaran."
+    put(fr(1811), sfx_whoosh(0.34, 550, pan_pos=0.0), -7.0)
+    put(fr(1813), G.flag_flutter(fr(2053) - fr(1813), RNG), -14.0)
+    put(67.59, sfx_kick(0.40, 115, 36), -2.5)  # "kesabaran."
 
     return sfx
 
